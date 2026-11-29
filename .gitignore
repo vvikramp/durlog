@@ -2,3 +2,4 @@ build/
 /durlog
 *.dSYM
 plan.md
+*.png

@@ -16,3 +16,6 @@ Append only logs.
 4. Finite fields, Field axioms
 5. why checksum doesn't work
 6. Hamming distance
+7. Other error detection techniques exist that involve performing complex
+transformations on the message to inject it with redundant
+information. -> what are those ??

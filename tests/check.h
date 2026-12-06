@@ -2,14 +2,14 @@
 
 #define CHECK_H
 
-static int check_failures = 0;
-
 #include <stdio.h>
+
+static int check_failures = 0;
 
 #define CHECK(condition)\
     do {\
         if(!(condition)) {\
-            fprintf(stderr, "%s:%d: Check failed: %s\n", __FILE__, __LINE__, condition);\
+            fprintf(stderr, "%s:%d: Check failed: %s\n", __FILE__, __LINE__, #condition);\
             check_failures++;\
         }\
     } while(0)

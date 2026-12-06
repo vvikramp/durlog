@@ -7,3 +7,11 @@
 5. Sync: explicit durlog_sync(), using F_FULLFSYNC
 6. Recovery: a bad record at the end gets truncated; a bad record with more bytes after it makes open refuse with a corrupt error
 7. Errors: an enum, plus a function that returns a readable message
+
+
+// Notes:
+
+1. Double-Layer Guard -> XORing checksum with 0xFFFFFFFF:
+
+Initial Value - Forces the algorithm to "wake up" immediately, detecting leading zeros.
+Final XOR - Inverts the output bits, detecting trailing zeros and enabling the hardware "magic remainder" trick(For standard CRC-32, this magic number is 0x2144DF1C, why ?)

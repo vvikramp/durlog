@@ -2,6 +2,6 @@
 #include "check.h"
 
 int main(void) {
-    CHECK(1 == 1);
+    CHECK(1 == 2);
     CHECK_DONE();
 }

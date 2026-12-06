@@ -1,4 +1,4 @@
-// final design:
+// design:
 
 1. Record layout - 
 2. Max payload: 1 MB
@@ -7,6 +7,16 @@
 5. Sync: explicit durlog_sync(), using F_FULLFSYNC
 6. Recovery: a bad record at the end gets truncated; a bad record with more bytes after it makes open refuse with a corrupt error
 7. Errors: an enum, plus a function that returns a readable message
+
+// Implementation:
+
+Width 32
+Poly 0x04C11DB7
+Init 0xFFFFFFFF
+RefIn true
+RefOut true
+XorOut 0xFFFFFFFF
+Check 0xCBF43926
 
 
 // Notes:

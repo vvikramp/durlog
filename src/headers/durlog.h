@@ -1,0 +1,24 @@
+#ifndef DURLOG_H
+
+#define DURLOG_H
+
+#include<stdint.h>
+#include<stddef.h>
+#include<string.h>
+#include <stdbool.h>
+
+typedef struct durlog durlog;
+
+typedef enum {
+    DURLOG_OK, // all done
+    DURLOG_ERR_IO, // error for io operations
+    DURLOG_ERR_CORRUPT, // the data is corrupt - crc mismatch
+    DURLOG_ERR_OUT_OF_RANGE, //no record at that offset
+    DURLOG_ERR_TOO_LARGE, //payload > 1 MiB
+    DURLOG_ERR_INVALID // NULL arguments, error, etc.
+} DURLOG_STATUS;
+
+DURLOG_STATUS durlog_open(const char *dir, durlog **out);
+void durlog_close(durlog *log);
+
+#endif

@@ -37,7 +37,7 @@ void test_encode_decode_1() {
     const unsigned char *decoded_payload = NULL;
     uint32_t decoded_len = 0;
     size_t consumed = 0;
-    RECORD_CODE code = record_decode(out_buf, payload_len + 8, &decoded_payload, &decoded_len, &consumed);
+    RECORD_STATUS code = record_decode(out_buf, payload_len + 8, &decoded_payload, &decoded_len, &consumed);
     
     CHECK(code == RECORD_OK);
 }

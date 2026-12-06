@@ -13,9 +13,9 @@ typedef enum {
     RECORD_INCOMPLETE, 
     RECORD_TOO_LARGE, 
     RECORD_BAD_CRC
-} RECORD_CODE;
+} RECORD_STATUS;
 
 void record_encode(const void *payload, uint32_t len, unsigned char *out);
-RECORD_CODE record_decode(const unsigned char *buf, size_t avail, const unsigned char **payload, uint32_t *len, size_t *consumed);
+RECORD_STATUS record_decode(const unsigned char *buf, size_t avail, const unsigned char **payload, uint32_t *len, size_t *consumed);
 
 #endif

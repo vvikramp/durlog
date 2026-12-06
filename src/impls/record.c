@@ -24,7 +24,7 @@ void record_encode(const void *payload, uint32_t len, unsigned char *out) {
     put_u32le(out + 4, c);
 }
 
-RECORD_CODE record_decode(const unsigned char *buf, size_t avail, const unsigned char **payload, uint32_t *len, size_t *consumed) {
+RECORD_STATUS record_decode(const unsigned char *buf, size_t avail, const unsigned char **payload, uint32_t *len, size_t *consumed) {
     if(avail < 8) {
         return RECORD_INCOMPLETE;
     }

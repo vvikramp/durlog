@@ -1,6 +1,9 @@
 #include<stdio.h>
+#include<string.h>
+
 #include "check.h"
 #include "crc.h" 
+#include "record.h"
 
 void test_check_value() {
     CHECK(crc32_update(0, "123456789", 9) == 0xCBF43926);
@@ -23,6 +26,20 @@ void test_every_split() {
 void test_four_zero_bytes() {
     char zeros[4] = {0};
     CHECK( crc32_update(0, zeros, 4) == 0x2144DF1C);
+}
+
+void test_encode_decode_1() {
+    const char *payload = "hello world!";
+    uint32_t payload_len = (uint32_t)strlen(payload);
+    unsigned char out_buf[payload_len + 8]; 
+    record_encode(payload, payload_len, out_buf);
+
+    const unsigned char *decoded_payload = NULL;
+    uint32_t decoded_len = 0;
+    size_t consumed = 0;
+    RECORD_CODE code = record_decode(out_buf, payload_len + 8, &decoded_payload, &decoded_len, &consumed);
+    
+    CHECK(code == RECORD_OK);
 }
 
 int main(void) {

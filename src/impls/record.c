@@ -16,7 +16,9 @@ static uint32_t get_u32le(const unsigned char *p) {
 
 void record_encode(const void *payload, uint32_t len, unsigned char *out) {
     put_u32le(out, len);
-    memcpy(out + 8, payload, len); // payload copy
+    if(len > 0) {
+        memcpy(out + 8, payload, len); // payload copy
+    }
     uint32_t c = crc32_update(0, out, 4); // length crc
     c = crc32_update(c, out + 8, len); // payload crc
     put_u32le(out + 4, c);

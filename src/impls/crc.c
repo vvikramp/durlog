@@ -1,8 +1,7 @@
-#include <stdint.h>
-#include <stddef.h>
 #include <stdbool.h>
+#include "crc.h"
 
-static uint32_t crc_lookup[256];\
+static uint32_t crc_lookup[256];
 static bool lookup_ready = false;
 
 // reversed poly = 0xEDB88320 = x32 + x26 + x23 + x22 + x16 + x12 + x11 + x10 + x8 + x7 + x5 + x4 + x2 + x + 1
@@ -28,7 +27,7 @@ uint32_t crc32_update(uint32_t crc, const void *data, size_t len) {
         build_table();
     }
 
-    unsigned char *p = data;
+    const unsigned char *p = data;
     uint32_t c = crc ^ 0xFFFFFFFF; // initializing the checksum
 
     for(size_t i=0; i<len; i++) {

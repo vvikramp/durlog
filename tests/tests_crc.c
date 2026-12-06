@@ -47,5 +47,6 @@ int main(void) {
     test_empty();
     test_every_split();
     test_four_zero_bytes();
+    test_encode_decode_1();
     CHECK_DONE();
 }    

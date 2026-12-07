@@ -1,7 +1,7 @@
 #include<fcntl.h>
 #include<unistd.h>
 #include<stdlib.h>
-#include<errno.h>
+#include <errno.h>
 
 #include "durlog.h"
 #include "record.h"
@@ -18,15 +18,37 @@ struct durlog {
 static int write_in_file(int fd, const void *buffer, size_t n, uint32_t offset) {
     const unsigned char *p = buffer;
     while(n > 0) {
-        int r = pwrite(fd, p, n, offset);
+        ssize_t r = pwrite(fd, p, n, offset);
         if(r < 0) {
+            if (errno == EINTR) { 
+                continue; //retry
+            }
             return -1;
         }
         p += r;
         offset += r;
         n -= r;
     }
+    return 0;
+}
 
+static int read_from_file(int fd, unsigned char *buffer, uint32_t total, uint32_t pos) {
+    unsigned char *p = buffer;
+    while(total > 0) {
+        ssize_t r = pread(fd, p, total, pos);
+        if(r < 0) {    
+            if (errno == EINTR) {
+                continue;
+            }
+            return -1;
+        }
+        if (r == 0) { // eof
+            return -1;
+        }
+        p += r;
+        pos += r;
+        total -= r;
+    }
     return 0;
 }
 
@@ -93,9 +115,43 @@ DURLOG_STATUS durlog_append(durlog *log, const void *data, size_t len, uint32_t 
     free(buffer);
     return DURLOG_OK;
 }
-// DURLOG_STATUS durlog_read  (durlog *log, uint32_t offset, void **data_out, size_t *len_out);
-// DURLOG_STATUS durlog_sync  (durlog *log);
-// uint32_t durlog_count (const durlog *log);
+
+DURLOG_STATUS durlog_read (durlog *log, uint32_t offset, void **data_out, size_t *len_out) {
+    if(offset >= log->count) {
+        return DURLOG_ERR_OUT_OF_RANGE;
+    }
+
+    uint32_t pos =  log->positions[offset]; // start of the record
+    uint32_t total = (offset + 1 < log->count ? log->positions[offset+1] : log->end) - pos; // end of the record
+
+    unsigned char *buffer = malloc(total);
+
+    if(read_from_file(log->fd, buffer, total, pos) == -1){
+        free(buffer);
+        return DURLOG_ERR_IO;
+    }
+
+    const unsigned char *decoded_payload = NULL;
+    uint32_t decoded_len = 0;
+    size_t consumed = 0;
+    RECORD_STATUS decode_status = record_decode(buffer, total, &decoded_payload, &decoded_len, &consumed);
+    
+
+    if(decode_status != RECORD_OK) {
+        free(buffer);
+        return DURLOG_ERR_CORRUPT;
+    }
+
+    unsigned char *out = malloc(decoded_len ? decoded_len : 1);
+
+    if(decoded_len > 0) {
+        memcpy(out, decoded_payload, decoded_len); // payload copy
+    }
+    *data_out = out;
+    *len_out = decoded_len;
+    free(buffer);
+    return DURLOG_OK;
+}
 
 void durlog_close (durlog *log) {
     if(log == NULL) {

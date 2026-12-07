@@ -25,3 +25,4 @@ Check 0xCBF43926
 
 Initial Value - Forces the algorithm to "wake up" immediately, detecting leading zeros.
 Final XOR - Inverts the output bits, detecting trailing zeros and enabling the hardware "magic remainder" trick(For standard CRC-32, this magic number is 0x2144DF1C, why ?)
+2. why pwrite over write

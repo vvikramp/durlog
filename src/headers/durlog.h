@@ -20,9 +20,7 @@ typedef enum {
 
 DURLOG_STATUS durlog_open(const char *dir, durlog **out);
 DURLOG_STATUS durlog_append(durlog *log, const void *data, size_t len, uint32_t *offset_out);
-// DURLOG_STATUS durlog_read(durlog *log, uint32_t offset, void **data_out, size_t *len_out);
-// DURLOG_STATUS durlog_sync(durlog *log);
-// uint32_t durlog_count(const durlog *log);
+DURLOG_STATUS durlog_read(durlog *log, uint32_t offset, void **data_out, size_t *len_out);
 void durlog_close(durlog *log);
 
 #endif

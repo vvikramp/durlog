@@ -153,6 +153,10 @@ DURLOG_STATUS durlog_read (durlog *log, uint32_t offset, void **data_out, size_t
     return DURLOG_OK;
 }
 
+uint32_t durlog_count (const durlog *log) {
+    return log->count;
+}
+
 void durlog_close (durlog *log) {
     if(log == NULL) {
         return;

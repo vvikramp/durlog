@@ -23,12 +23,11 @@ int main(void) {
     void *read1 = NULL;
     size_t read1_len = 0;
 
-    for(int i )
     DURLOG_STATUS read1_status = durlog_read(log, 0, &read1, &read1_len);
     if(read1 != NULL && read1_len > 0 && read1_status == DURLOG_OK) {
         fwrite(read1, 1, read1_len, stdout);
     }
-    
+
     DURLOG_STATUS read2_status = durlog_read(log, 1, &read1, &read1_len);
     if(read1 != NULL && read1_len > 0 && read2_status == DURLOG_OK) {
         fwrite(read1, 1, read1_len, stdout);
